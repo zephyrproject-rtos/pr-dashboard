@@ -90,7 +90,8 @@ def main(argv):
         print(f"processing: {key}")
         pr = PR()
         pr.title = pr_data["title"]
-        pr.author = pr_data["author"]["login"]
+        # the GitHub API reports a null author for PRs opened by since-deleted accounts
+        pr.author = pr_data["author"]["login"] if pr_data["author"] else "ghost"
         pr.base = pr_data["baseRefName"]
         pr.created_at = pr_data["createdAt"]
         pr.updated_at = pr_data["updatedAt"]
